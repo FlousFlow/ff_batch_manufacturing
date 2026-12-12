@@ -670,3 +670,31 @@ msgstr "إجمالي التكلفة الفعلية"
 msgid "Notes"
 msgstr "ملاحظات"
 
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Components"
+msgstr "المكونات"
+
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Manufactured Product:"
+msgstr "المنتج المُصنّع:"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Components for this product:"
+msgstr "مكونات هذا المنتج:"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Batch Manufacturing Report"
+msgstr "تقرير التصنيع على دفعات"
+
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Batch Reference:"
+msgstr "مرجع الدفعة:"
+

@@ -15,114 +15,133 @@
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.external_layout">
                     <div class="page">
-                        <h2><span t-esc="o.name"/></h2>
-                        <div class="row mb-3">
-                            <div class="col-6">
-                                <strong>Manufacturing Date:</strong>
-                                <span t-field="o.manufacturing_date"/>
-                            </div>
-                            <div class="col-6">
-                                <strong>Status:</strong>
-                                <span t-field="o.state"/>
-                            </div>
-                            <div class="col-6">
-                                <strong>Responsible:</strong>
-                                <span t-field="o.user_id"/>
-                            </div>
-                            <div class="col-6">
-                                <strong>Manufacturing Operation Type:</strong>
-                                <span t-field="o.picking_type_id"/>
-                            </div>
-                            <div class="col-6">
-                                <strong>Source Location:</strong>
-                                <span t-field="o.location_src_id"/>
-                            </div>
-                            <div class="col-6">
-                                <strong>Destination Location:</strong>
-                                <span t-field="o.location_dest_id"/>
-                            </div>
+                        <div style="border-bottom: 2px solid #714b67; padding-bottom: 8px; margin-bottom: 10px;">
+                            <h2 style="font-size: 20px; color: #263238; margin: 0;">Batch Manufacturing Report</h2>
+                            <strong>Batch Reference:</strong>
+                            <span t-field="o.name"/>
                         </div>
 
-                        <table class="table table-sm">
-                            <thead>
-                                <tr>
-                                    <th>Product</th>
-                                    <th class="text-end">Planned Quantity</th>
-                                    <th>Unit of Measure</th>
-                                    <th class="text-end">Estimated Cost</th>
-                                    <th class="text-end">Actual Cost</th>
-                                    <th>Manufacturing Order</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
+                        <table class="table table-sm mb-3" style="width: 100%; table-layout: fixed;">
+                            <colgroup>
+                                <col style="width: 17%;"/>
+                                <col style="width: 33%;"/>
+                                <col style="width: 17%;"/>
+                                <col style="width: 33%;"/>
+                            </colgroup>
                             <tbody>
-                                <t t-foreach="o.line_ids" t-as="line">
-                                    <tr>
-                                        <td><span t-field="line.product_id"/></td>
-                                        <td class="text-end"><span t-field="line.product_qty"/></td>
-                                        <td><span t-field="line.uom_id"/></td>
-                                        <td class="text-end">
-                                            <span t-field="line.estimated_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
-                                        </td>
-                                        <td class="text-end">
-                                            <span t-field="line.actual_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
-                                        </td>
-                                        <td><span t-field="line.production_id"/></td>
-                                        <td><span t-field="line.manufacturing_state"/></td>
-                                    </tr>
-                                    <tr t-if="line.production_id and line.production_id.move_raw_ids">
-                                        <td colspan="7" class="p-0">
-                                            <table class="table table-sm mb-2">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Component</th>
-                                                        <th class="text-end">Demand Quantity</th>
-                                                        <th class="text-end">Consumed Quantity</th>
-                                                        <th>Unit of Measure</th>
-                                                        <th class="text-end">Unit Cost</th>
-                                                        <th class="text-end">Line Cost</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr t-foreach="line.production_id.move_raw_ids" t-as="component">
-                                                        <td><span t-field="component.product_id"/></td>
-                                                        <td class="text-end"><span t-field="component.product_uom_qty"/></td>
-                                                        <td class="text-end"><span t-field="component.quantity"/></td>
-                                                        <td><span t-field="component.uom_id"/></td>
-                                                        <td class="text-end">
-                                                            <span t-field="component.ff_component_unit_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
-                                                        </td>
-                                                        <td class="text-end">
-                                                            <span t-field="component.ff_component_line_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </td>
-                                    </tr>
-                                </t>
+                                <tr>
+                                    <th>Manufacturing Date:</th>
+                                    <td><span t-field="o.manufacturing_date"/></td>
+                                    <th>Status:</th>
+                                    <td><span t-field="o.state"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Responsible:</th>
+                                    <td><span t-field="o.user_id"/></td>
+                                    <th>Manufacturing Operation Type:</th>
+                                    <td><span t-field="o.picking_type_id"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Source Location:</th>
+                                    <td><span t-field="o.location_src_id"/></td>
+                                    <th>Destination Location:</th>
+                                    <td><span t-field="o.location_dest_id"/></td>
+                                </tr>
                             </tbody>
                         </table>
 
-                        <div class="row justify-content-end">
+                        <t t-foreach="o.line_ids" t-as="line">
+                            <div class="mb-4" style="page-break-inside: avoid; border: 1px solid #c5ccd4; margin-bottom: 16px;">
+                                <div style="background-color: #714b67; color: #ffffff; padding: 8px 10px; font-size: 14px;">
+                                    <strong>Manufactured Product:</strong>
+                                    <span t-field="line.product_id"/>
+                                    <span> — </span>
+                                    <span t-field="line.manufacturing_state"/>
+                                </div>
+
+                                <div style="padding: 8px 10px 2px 10px;">
+                                    <table class="table table-sm table-borderless mb-2">
+                                        <tbody>
+                                            <tr>
+                                                <th>Planned Quantity</th>
+                                                <td>
+                                                    <span t-field="line.product_qty"/>
+                                                    <span t-field="line.uom_id"/>
+                                                </td>
+                                                <th>Manufacturing Order</th>
+                                                <td><span t-field="line.production_id"/></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Estimated Cost</th>
+                                                <td>
+                                                    <span t-field="line.estimated_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                                <th>Actual Cost</th>
+                                                <td>
+                                                    <span t-field="line.actual_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <div t-if="line.production_id and line.production_id.move_raw_ids"
+                                         style="background-color: #edf0f6; border-left: 4px solid #163cac; padding: 6px 8px; margin: 4px 0;">
+                                        <strong>Components for this product:</strong>
+                                        <span t-field="line.product_id"/>
+                                    </div>
+
+                                    <table t-if="line.production_id and line.production_id.move_raw_ids"
+                                           class="table table-sm table-striped mb-2">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 30%;">Component</th>
+                                                <th class="text-end" style="width: 14%;">Demand Quantity</th>
+                                                <th class="text-end" style="width: 14%;">Consumed Quantity</th>
+                                                <th style="width: 13%;">Unit of Measure</th>
+                                                <th class="text-end" style="width: 14%;">Unit Cost</th>
+                                                <th class="text-end" style="width: 15%;">Line Cost</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="line.production_id.move_raw_ids" t-as="component">
+                                                <td><span t-field="component.product_id"/></td>
+                                                <td class="text-end"><span t-field="component.product_uom_qty"/></td>
+                                                <td class="text-end"><span t-field="component.quantity"/></td>
+                                                <td><span t-field="component.uom_id"/></td>
+                                                <td class="text-end">
+                                                    <span t-field="component.ff_component_unit_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <span t-field="component.ff_component_line_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </t>
+
+                        <div class="row justify-content-end mt-3">
                             <div class="col-6">
                                 <table class="table table-sm">
-                                    <tr>
-                                        <th>Total Planned Quantity</th>
-                                        <td class="text-end"><span t-field="o.total_planned_qty"/></td>
-                                    </tr>
-                                    <tr>
-                                        <th>Total Estimated Cost</th>
-                                        <td class="text-end">
-                                            <span t-field="o.total_estimated_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <th>Total Actual Cost</th>
-                                        <td class="text-end">
-                                            <span t-field="o.total_actual_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
-                                        </td>
-                                    </tr>
+                                    <tbody>
+                                        <tr>
+                                            <th>Total Planned Quantity</th>
+                                            <td class="text-end"><span t-field="o.total_planned_qty"/></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Total Estimated Cost</th>
+                                            <td class="text-end">
+                                                <span t-field="o.total_estimated_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Total Actual Cost</th>
+                                            <td class="text-end">
+                                                <span t-field="o.total_actual_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
                                 </table>
                             </div>
                         </div>
