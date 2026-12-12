@@ -7,6 +7,18 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
 #. module: ff_batch_manufacturing
+#: model:ir.model.fields,field_description:ff_batch_manufacturing.field_mrp_bom_line__ff_component_unit_cost
+#: model:ir.model.fields,field_description:ff_batch_manufacturing.field_stock_move__ff_component_unit_cost
+msgid "Unit Cost"
+msgstr "تكلفة الوحدة"
+
+#. module: ff_batch_manufacturing
+#: model:ir.model.fields,field_description:ff_batch_manufacturing.field_mrp_bom_line__ff_component_line_cost
+#: model:ir.model.fields,field_description:ff_batch_manufacturing.field_stock_move__ff_component_line_cost
+msgid "Line Cost"
+msgstr "تكلفة البند"
+
+#. module: ff_batch_manufacturing
 #: model:ir.module.module,description:base.module_ff_batch_manufacturing
 msgid ""
 "\n"
@@ -547,3 +559,114 @@ msgstr "عرض المكونات"
 #: code:addons/ff_batch_manufacturing/models/batch_manufacturing.py:0
 msgid "id"
 msgstr ""
+
+#. module: ff_batch_manufacturing
+#: model:ir.actions.report,name:ff_batch_manufacturing.action_report_batch_manufacturing
+msgid "Batch Manufacturing Report"
+msgstr "تقرير التصنيع على دفعات"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Manufacturing Date:"
+msgstr "تاريخ التصنيع:"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Status:"
+msgstr "الحالة:"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Responsible:"
+msgstr "المسؤول:"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Manufacturing Operation Type:"
+msgstr "نوع عملية التصنيع:"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Source Location:"
+msgstr "موقع مصدر المكونات:"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Destination Location:"
+msgstr "موقع وجهة المنتج النهائي:"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Product"
+msgstr "المنتج"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Planned Quantity"
+msgstr "الكمية المخططة"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Unit of Measure"
+msgstr "وحدة القياس"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Estimated Cost"
+msgstr "التكلفة التقديرية"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Actual Cost"
+msgstr "التكلفة الفعلية"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Manufacturing Order"
+msgstr "أمر التصنيع"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Component"
+msgstr "المكون"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Demand Quantity"
+msgstr "الكمية المطلوبة"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Consumed Quantity"
+msgstr "الكمية المستهلكة"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Unit Cost"
+msgstr "تكلفة الوحدة"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Line Cost"
+msgstr "تكلفة البند"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Total Planned Quantity"
+msgstr "إجمالي الكمية المخططة"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Total Estimated Cost"
+msgstr "إجمالي التكلفة التقديرية"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Total Actual Cost"
+msgstr "إجمالي التكلفة الفعلية"
+
+#. module: ff_batch_manufacturing
+#: model_terms:ir.ui.view,arch_db:ff_batch_manufacturing.report_batch_manufacturing_document
+msgid "Notes"
+msgstr "ملاحظات"
+
