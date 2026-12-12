@@ -29,7 +29,7 @@
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.external_layout_standard">
                     <div class="page">
-                        <div style="border-bottom: 2px solid #714b67; padding-bottom: 5px; margin-bottom: 8px;">
+                        <div style="border-bottom: 2px solid #667085; padding-bottom: 5px; margin-bottom: 8px;">
                             <h2 style="font-size: 18px; margin: 0 0 3px 0;">Batch Manufacturing Report</h2>
                             <strong>Batch Reference:</strong>
                             <span t-field="o.name"/>
@@ -72,7 +72,7 @@
 
                         <t t-foreach="o.line_ids" t-as="line">
                             <div style="page-break-inside: avoid; border: 1px solid #c5ccd4; margin-bottom: 10px;">
-                                <div style="background-color: #714b67; color: #ffffff; padding: 6px 8px; font-size: 12px;">
+                                <div style="background-color: #667085; color: #ffffff; padding: 6px 8px; font-size: 12px;">
                                     <strong>Manufactured Product:</strong>
                                     <span t-field="line.product_id"/>
                                     <span> — </span>
@@ -105,21 +105,21 @@
                                     </table>
 
                                     <div t-if="line.production_id and line.production_id.move_raw_ids"
-                                         style="background-color: #f0edf2; border-left: 3px solid #714b67; padding: 4px 7px; margin: 3px 0;">
+                                         style="background-color: #F1F3F4; border-left: 3px solid #667085; padding: 4px 7px; margin: 3px 0;">
                                         <strong>Components for this product:</strong>
                                         <span t-field="line.product_id"/>
                                     </div>
 
                                     <table t-if="line.production_id and line.production_id.move_raw_ids"
                                            class="table table-sm table-striped mb-1" style="width: 100%;">
-                                        <thead>
+                                        <thead style="background-color: #667085 !important; color: #ffffff !important;">
                                             <tr>
-                                                <th style="width: 30%;">Component</th>
-                                                <th class="text-end" style="width: 14%;">Demand Quantity</th>
-                                                <th class="text-end" style="width: 14%;">Consumed Quantity</th>
-                                                <th style="width: 13%;">Unit of Measure</th>
-                                                <th class="text-end" style="width: 14%;">Unit Cost</th>
-                                                <th class="text-end" style="width: 15%;">Line Cost</th>
+                                                <th style="background-color: #667085 !important; color: #ffffff !important; width: 30%;">Component</th>
+                                                <th class="text-end" style="background-color: #667085 !important; color: #ffffff !important; width: 14%;">Demand Quantity</th>
+                                                <th class="text-end" style="background-color: #667085 !important; color: #ffffff !important; width: 14%;">Consumed Quantity</th>
+                                                <th style="background-color: #667085 !important; color: #ffffff !important; width: 13%;">Unit of Measure</th>
+                                                <th class="text-end" style="background-color: #667085 !important; color: #ffffff !important; width: 14%;">Unit Cost</th>
+                                                <th class="text-end" style="background-color: #667085 !important; color: #ffffff !important; width: 15%;">Line Cost</th>
                                             </tr>
                                         </thead>
                                         <tbody>
