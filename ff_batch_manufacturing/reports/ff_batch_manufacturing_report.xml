@@ -1,9 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="paperformat_batch_manufacturing" model="report.paperformat">
+        <field name="name">Batch Manufacturing A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
     <record id="action_report_batch_manufacturing" model="ir.actions.report">
         <field name="name">Batch Manufacturing Report</field>
         <field name="model">ff.batch.manufacturing</field>
         <field name="report_type">qweb-pdf</field>
+        <field name="paperformat_id" ref="paperformat_batch_manufacturing"/>
         <field name="report_name">ff_batch_manufacturing.report_batch_manufacturing_document</field>
         <field name="binding_model_id" ref="model_ff_batch_manufacturing"/>
         <field name="binding_type">report</field>
@@ -13,54 +27,60 @@
     <template id="report_batch_manufacturing_document">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
-                <t t-call="web.external_layout">
+                <t t-call="web.external_layout_standard">
                     <div class="page">
-                        <div style="border-bottom: 2px solid #714b67; padding-bottom: 8px; margin-bottom: 10px;">
-                            <h2 style="font-size: 20px; color: #263238; margin: 0;">Batch Manufacturing Report</h2>
+                        <div style="border-bottom: 2px solid #714b67; padding-bottom: 5px; margin-bottom: 8px;">
+                            <h2 style="font-size: 18px; margin: 0 0 3px 0;">Batch Manufacturing Report</h2>
                             <strong>Batch Reference:</strong>
                             <span t-field="o.name"/>
                         </div>
 
-                        <table class="table table-sm mb-3" style="width: 100%; table-layout: fixed;">
-                            <colgroup>
-                                <col style="width: 17%;"/>
-                                <col style="width: 33%;"/>
-                                <col style="width: 17%;"/>
-                                <col style="width: 33%;"/>
-                            </colgroup>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
                             <tbody>
                                 <tr>
-                                    <th>Manufacturing Date:</th>
-                                    <td><span t-field="o.manufacturing_date"/></td>
-                                    <th>Status:</th>
-                                    <td><span t-field="o.state"/></td>
+                                    <td style="width: 50%; padding: 4px 7px; border: 1px solid #d8dce2;">
+                                        <strong>Manufacturing Date:</strong>
+                                        <span t-field="o.manufacturing_date"/>
+                                    </td>
+                                    <td style="width: 50%; padding: 4px 7px; border: 1px solid #d8dce2;">
+                                        <strong>Status:</strong>
+                                        <span t-field="o.state"/>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <th>Responsible:</th>
-                                    <td><span t-field="o.user_id"/></td>
-                                    <th>Manufacturing Operation Type:</th>
-                                    <td><span t-field="o.picking_type_id"/></td>
+                                    <td style="padding: 4px 7px; border: 1px solid #d8dce2;">
+                                        <strong>Responsible:</strong>
+                                        <span t-field="o.user_id"/>
+                                    </td>
+                                    <td style="padding: 4px 7px; border: 1px solid #d8dce2;">
+                                        <strong>Operation Type:</strong>
+                                        <span t-field="o.picking_type_id"/>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <th>Source Location:</th>
-                                    <td><span t-field="o.location_src_id"/></td>
-                                    <th>Destination Location:</th>
-                                    <td><span t-field="o.location_dest_id"/></td>
+                                    <td style="padding: 4px 7px; border: 1px solid #d8dce2;">
+                                        <strong>Source Location:</strong>
+                                        <span t-field="o.location_src_id"/>
+                                    </td>
+                                    <td style="padding: 4px 7px; border: 1px solid #d8dce2;">
+                                        <strong>Destination Location:</strong>
+                                        <span t-field="o.location_dest_id"/>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
 
                         <t t-foreach="o.line_ids" t-as="line">
-                            <div class="mb-4" style="page-break-inside: avoid; border: 1px solid #c5ccd4; margin-bottom: 16px;">
-                                <div style="background-color: #714b67; color: #ffffff; padding: 8px 10px; font-size: 14px;">
+                            <div style="page-break-inside: avoid; border: 1px solid #c5ccd4; margin-bottom: 10px;">
+                                <div style="background-color: #714b67; color: #ffffff; padding: 6px 8px; font-size: 12px;">
                                     <strong>Manufactured Product:</strong>
                                     <span t-field="line.product_id"/>
                                     <span> — </span>
                                     <span t-field="line.manufacturing_state"/>
                                 </div>
 
-                                <div style="padding: 8px 10px 2px 10px;">
-                                    <table class="table table-sm table-borderless mb-2">
+                                <div style="padding: 5px 7px 4px 7px;">
+                                    <table class="table table-sm table-borderless mb-1" style="width: 100%;">
                                         <tbody>
                                             <tr>
                                                 <th>Planned Quantity</th>
@@ -85,13 +105,13 @@
                                     </table>
 
                                     <div t-if="line.production_id and line.production_id.move_raw_ids"
-                                         style="background-color: #edf0f6; border-left: 4px solid #163cac; padding: 6px 8px; margin: 4px 0;">
+                                         style="background-color: #f0edf2; border-left: 3px solid #714b67; padding: 4px 7px; margin: 3px 0;">
                                         <strong>Components for this product:</strong>
                                         <span t-field="line.product_id"/>
                                     </div>
 
                                     <table t-if="line.production_id and line.production_id.move_raw_ids"
-                                           class="table table-sm table-striped mb-2">
+                                           class="table table-sm table-striped mb-1" style="width: 100%;">
                                         <thead>
                                             <tr>
                                                 <th style="width: 30%;">Component</th>
@@ -121,7 +141,7 @@
                             </div>
                         </t>
 
-                        <div class="row justify-content-end mt-3">
+                        <div class="row justify-content-end mt-2">
                             <div class="col-6">
                                 <table class="table table-sm">
                                     <tbody>
@@ -146,7 +166,7 @@
                             </div>
                         </div>
 
-                        <div t-if="o.note" class="mt-3">
+                        <div t-if="o.note" class="mt-2">
                             <strong>Notes</strong>
                             <div t-field="o.note"/>
                         </div>
