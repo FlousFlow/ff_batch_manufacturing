@@ -43,8 +43,14 @@ class FfBatchManufacturing(models.Model):
     )
     line_count = fields.Integer(string='Number of Lines', compute='_compute_totals', store=True)
     total_planned_qty = fields.Float(string='Total Planned Quantity', compute='_compute_totals', store=True)
-    total_estimated_cost = fields.Monetary(string='Total Estimated Cost', compute='_compute_totals', store=True)
-    total_actual_cost = fields.Monetary(string='Total Actual Cost', compute='_compute_totals', store=True)
+    total_estimated_cost = fields.Float(
+        string='Total Estimated Cost', compute='_compute_totals', store=True,
+        digits='Product Cost', min_display_digits='Product Cost',
+    )
+    total_actual_cost = fields.Float(
+        string='Total Actual Cost', compute='_compute_totals', store=True,
+        digits='Product Cost', min_display_digits='Product Cost',
+    )
     currency_id = fields.Many2one(related='company_id.currency_id', string='Currency', readonly=True)
 
     @api.depends('line_ids.production_id', 'line_ids.estimated_cost', 'line_ids.actual_cost', 'line_ids.product_qty', 'line_ids.uom_id')
@@ -222,12 +228,25 @@ class FfBatchManufacturingLine(models.Model):
     product_uom_qty = fields.Float(string='Quantity for Availability Widget', related='product_qty', readonly=True)
     product_uom_id = fields.Many2one(string='Unit for Availability Widget', related='uom_id', readonly=True)
     qty_delivered = fields.Float(compute='_compute_qty_at_date_widget')
-    estimated_cost = fields.Monetary(string='Estimated Cost', compute='_compute_costs', store=True)
-    actual_cost = fields.Monetary(string='Actual Cost', compute='_compute_costs', store=True)
+    estimated_cost = fields.Float(
+        string='Estimated Cost', compute='_compute_costs', store=True,
+        digits='Product Cost', min_display_digits='Product Cost',
+    )
+    actual_cost = fields.Float(
+        string='Actual Cost', compute='_compute_costs', store=True,
+        digits='Product Cost', min_display_digits='Product Cost',
+    )
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     manufacturing_state = fields.Selection(related='production_id.state', string='Manufacturing Status', readonly=True)
 
-    @api.depends('product_id', 'product_qty', 'uom_id', 'production_id.move_raw_ids.product_id', 'production_id.move_raw_ids.product_uom_qty', 'location_src_id')
+    @api.depends(
+        'product_id', 'product_id.standard_price', 'product_qty', 'uom_id',
+        'production_id.move_raw_ids.product_id',
+        'production_id.move_raw_ids.product_id.standard_price',
+        'production_id.move_raw_ids.product_uom_qty',
+        'production_id.move_raw_ids.quantity', 'production_id.move_raw_ids.state',
+        'location_src_id',
+    )
     def _compute_costs(self):
         for line in self:
             line.estimated_cost = sum(

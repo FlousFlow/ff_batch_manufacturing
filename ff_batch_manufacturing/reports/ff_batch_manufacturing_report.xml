@@ -94,11 +94,13 @@
                                             <tr>
                                                 <th>Estimated Cost</th>
                                                 <td>
-                                                    <span t-field="line.estimated_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                    <span t-field="line.estimated_cost"/>
+                                                    <span class="ms-1" t-field="o.currency_id.name"/>
                                                 </td>
                                                 <th>Actual Cost</th>
                                                 <td>
-                                                    <span t-field="line.actual_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                    <span t-field="line.actual_cost"/>
+                                                    <span class="ms-1" t-field="o.currency_id.name"/>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -133,7 +135,8 @@
                                                     <span class="ms-1" t-field="o.currency_id.name"/>
                                                 </td>
                                                 <td class="text-end">
-                                                    <span t-field="component.ff_component_line_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                    <span t-field="component.ff_component_line_cost"/>
+                                                    <span class="ms-1" t-field="o.currency_id.name"/>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -153,13 +156,15 @@
                                         <tr>
                                             <th>Total Estimated Cost</th>
                                             <td class="text-end">
-                                                <span t-field="o.total_estimated_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                <span t-field="o.total_estimated_cost"/>
+                                                <span class="ms-1" t-field="o.currency_id.name"/>
                                             </td>
                                         </tr>
                                         <tr>
                                             <th>Total Actual Cost</th>
                                             <td class="text-end">
-                                                <span t-field="o.total_actual_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                <span t-field="o.total_actual_cost"/>
+                                                <span class="ms-1" t-field="o.currency_id.name"/>
                                             </td>
                                         </tr>
                                     </tbody>

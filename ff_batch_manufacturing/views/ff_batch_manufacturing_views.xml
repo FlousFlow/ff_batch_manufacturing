@@ -10,8 +10,8 @@
                 <field name="company_id" groups="base.group_multi_company"/>
                 <field name="user_id"/>
                 <field name="line_count"/>
-                <field name="total_estimated_cost" widget="monetary"/>
-                <field name="currency_id" column_invisible="True"/>
+                <field name="total_estimated_cost" widget="float"/>
+                <field name="currency_id" optional="show"/>
                 <field name="state" widget="badge" decoration-success="state == 'done'"/>
             </list>
         </field>
@@ -69,8 +69,8 @@
                                     <field name="virtual_available_at_date" column_invisible="True"/>
                                     <field name="scheduled_date" column_invisible="True"/>
                                     <widget name="simple_qty_at_date_widget" string=" " invisible="not display_qty_widget"/>
-                                    <field name="estimated_cost" widget="monetary" optional="hide"/>
-                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="estimated_cost" widget="float" optional="hide"/>
+                                    <field name="currency_id" optional="show"/>
                                     <button name="action_view_components" type="object" string="View Components" icon="fa-list"/>
                                     <field name="production_id" string="Manufacturing Order" optional="hide"/>
                                 </list>

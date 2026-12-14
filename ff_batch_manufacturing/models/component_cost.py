@@ -11,9 +11,9 @@ class MrpBomLine(models.Model):
         string='Unit Cost (Company Currency)', compute='_compute_ff_component_cost',
         digits='Product Cost', min_display_digits='Product Cost',
     )
-    ff_component_line_cost = fields.Monetary(
+    ff_component_line_cost = fields.Float(
         string='Line Cost', compute='_compute_ff_component_cost',
-        currency_field='ff_component_cost_currency_id',
+        digits='Product Cost', min_display_digits='Product Cost',
     )
 
     @api.depends('product_id', 'product_id.standard_price', 'product_qty', 'uom_id', 'company_id')
@@ -39,9 +39,9 @@ class StockMove(models.Model):
         string='Unit Cost (Company Currency)', compute='_compute_ff_component_cost',
         digits='Product Cost', min_display_digits='Product Cost',
     )
-    ff_component_line_cost = fields.Monetary(
+    ff_component_line_cost = fields.Float(
         string='Line Cost', compute='_compute_ff_component_cost',
-        currency_field='ff_component_cost_currency_id',
+        digits='Product Cost', min_display_digits='Product Cost',
     )
 
     @api.depends(
