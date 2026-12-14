@@ -10,7 +10,7 @@ uses its own native Odoo Manufacturing Order, so components can be reviewed and
 customized independently without changing the master BoM. Confirm & Manufacture
 executes eligible simple manufacturing orders through native MRP workflows.
     """,
-    'version': '20.0.1.0.10',
+    'version': '20.0.1.0.11',
     'category': 'Manufacturing/Manufacturing',
     'author': 'Flous Flow',
     'website': 'https://flousflow.com',
@@ -22,6 +22,7 @@ executes eligible simple manufacturing orders through native MRP workflows.
     'depends': ['mrp', 'sale'],
     'data': [
         'security/ir.access.csv',
+        'data/product_cost_precision.xml',
         'data/ff_batch_manufacturing_data.xml',
         'views/ff_batch_manufacturing_views.xml',
         'views/ff_mrp_component_cost_views.xml',

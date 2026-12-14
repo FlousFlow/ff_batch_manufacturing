@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='bom_line_ids']/list/field[@name='uom_id']" position="after">
-                <field name="ff_component_unit_cost" widget="monetary" optional="show"/>
+                <field name="ff_component_unit_cost" optional="show"/>
                 <field name="ff_component_line_cost" widget="monetary" optional="show"/>
                 <field name="ff_component_cost_currency_id" column_invisible="True"/>
             </xpath>
@@ -19,7 +19,7 @@
         <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='move_raw_ids']/list/field[@name='picked']" position="before">
-                <field name="ff_component_unit_cost" widget="monetary" optional="show"/>
+                <field name="ff_component_unit_cost" optional="show"/>
                 <field name="ff_component_line_cost" widget="monetary" optional="show"/>
                 <field name="ff_component_cost_currency_id" column_invisible="True"/>
             </xpath>

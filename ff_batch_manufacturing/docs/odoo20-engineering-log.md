@@ -40,6 +40,15 @@
 - Native Odoo `mrp:TestProcurement` expectations may differ because this module
   intentionally manages a batch of independent MOs; full production validation
   still requires the target configuration.
+
+### 2026-12-14 — Four-decimal product and manufacturing unit costs
+
+- Added a dedicated `Product Cost` precision of four digits and applied it to
+  the native product cost field, leaving sales and purchase prices unchanged.
+- Changed manufacturing component unit-cost columns to float fields using the
+  same precision, so BoM and MO unit costs show and round to four decimals.
+- Kept line totals, batch totals, currency rounding and posted accounting
+  values on the company's native currency precision.
 ### 2026-11-23 — Reset completed batch without Unbuild
 
 - Decision: the batch reset action now uses Odoo's native manufacturing reset and clears the picked workflow flag so linked MOs and the batch return to Draft without creating `mrp.unbuild` records.

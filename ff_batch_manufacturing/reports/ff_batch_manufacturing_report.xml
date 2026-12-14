@@ -129,7 +129,8 @@
                                                 <td class="text-end"><span t-field="component.quantity"/></td>
                                                 <td><span t-field="component.uom_id"/></td>
                                                 <td class="text-end">
-                                                    <span t-field="component.ff_component_unit_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                    <span t-field="component.ff_component_unit_cost"/>
+                                                    <span class="ms-1" t-field="o.currency_id.name"/>
                                                 </td>
                                                 <td class="text-end">
                                                     <span t-field="component.ff_component_line_cost" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>

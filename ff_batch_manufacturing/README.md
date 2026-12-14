@@ -34,6 +34,9 @@ The package includes the supplied Flous Flow/Odoo 20 cover artwork in
   additions, removals and replacements, without reloading the master BoM.
 - Header source and destination locations populate every line automatically.
 - Availability uses Odoo's native quantity-at-date indicator.
+- Product costs and component unit costs use a dedicated four-decimal
+  precision. Currency totals, stock valuation amounts and posted accounting
+  entries continue to use the company's currency precision.
 - Work Orders, serial/lot wizards, multi-step pickings and other mandatory
   native workflows are not bypassed; unsupported one-click cases return an
   actionable Odoo error and remain incomplete rather than being falsely marked

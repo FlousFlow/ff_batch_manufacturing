@@ -7,16 +7,16 @@ class MrpBomLine(models.Model):
     ff_component_cost_currency_id = fields.Many2one(
         'res.currency', compute='_compute_ff_component_cost',
     )
-    ff_component_unit_cost = fields.Monetary(
-        string='Unit Cost', compute='_compute_ff_component_cost',
-        currency_field='ff_component_cost_currency_id',
+    ff_component_unit_cost = fields.Float(
+        string='Unit Cost (Company Currency)', compute='_compute_ff_component_cost',
+        digits='Product Cost',
     )
     ff_component_line_cost = fields.Monetary(
         string='Line Cost', compute='_compute_ff_component_cost',
         currency_field='ff_component_cost_currency_id',
     )
 
-    @api.depends('product_id', 'product_qty', 'uom_id', 'company_id')
+    @api.depends('product_id', 'product_id.standard_price', 'product_qty', 'uom_id', 'company_id')
     def _compute_ff_component_cost(self):
         for line in self:
             company = line.company_id or self.env.company
@@ -35,9 +35,9 @@ class StockMove(models.Model):
     ff_component_cost_currency_id = fields.Many2one(
         'res.currency', compute='_compute_ff_component_cost',
     )
-    ff_component_unit_cost = fields.Monetary(
-        string='Unit Cost', compute='_compute_ff_component_cost',
-        currency_field='ff_component_cost_currency_id',
+    ff_component_unit_cost = fields.Float(
+        string='Unit Cost (Company Currency)', compute='_compute_ff_component_cost',
+        digits='Product Cost',
     )
     ff_component_line_cost = fields.Monetary(
         string='Line Cost', compute='_compute_ff_component_cost',

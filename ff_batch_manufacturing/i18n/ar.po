@@ -12,6 +12,15 @@ msgstr ""
 msgid "Unit Cost"
 msgstr "تكلفة الوحدة"
 
+#: model:ir.model.fields,field_description:ff_batch_manufacturing.field_mrp_bom_line__ff_component_unit_cost
+#: model:ir.model.fields,field_description:ff_batch_manufacturing.field_stock_move__ff_component_unit_cost
+msgid "Unit Cost (Company Currency)"
+msgstr "تكلفة الوحدة (عملة الشركة)"
+
+#: model:decimal.precision,name:ff_batch_manufacturing.decimal_precision_product_cost
+msgid "Product Cost"
+msgstr "تكلفة المنتج"
+
 #. module: ff_batch_manufacturing
 #: model:ir.model.fields,field_description:ff_batch_manufacturing.field_mrp_bom_line__ff_component_line_cost
 #: model:ir.model.fields,field_description:ff_batch_manufacturing.field_stock_move__ff_component_line_cost
