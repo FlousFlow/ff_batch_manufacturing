@@ -9,7 +9,7 @@ class MrpBomLine(models.Model):
     )
     ff_component_unit_cost = fields.Float(
         string='Unit Cost (Company Currency)', compute='_compute_ff_component_cost',
-        digits='Product Cost',
+        digits='Product Cost', min_display_digits='Product Cost',
     )
     ff_component_line_cost = fields.Monetary(
         string='Line Cost', compute='_compute_ff_component_cost',
@@ -37,7 +37,7 @@ class StockMove(models.Model):
     )
     ff_component_unit_cost = fields.Float(
         string='Unit Cost (Company Currency)', compute='_compute_ff_component_cost',
-        digits='Product Cost',
+        digits='Product Cost', min_display_digits='Product Cost',
     )
     ff_component_line_cost = fields.Monetary(
         string='Line Cost', compute='_compute_ff_component_cost',
